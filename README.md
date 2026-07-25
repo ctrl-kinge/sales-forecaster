@@ -2,8 +2,9 @@
 
 [![CI](https://github.com/ctrl-kinge/sales-forecaster/actions/workflows/ci.yml/badge.svg)](https://github.com/ctrl-kinge/sales-forecaster/actions/workflows/ci.yml)
 
-Supermarket sales forecasting — from raw retail transactions to a deployed
-forecast dashboard. Research groundwork lives in
+Supermarket sales forecasting — from raw retail transactions to a
+[live forecast dashboard](https://ctrl-kinge.github.io/sales-forecaster/).
+Research groundwork lives in
 [data-science-notebooks](https://github.com/ctrl-kinge/data-science-notebooks)
 (notebook 01: Online Retail EDA · notebook 02: seasonality deep-dive,
 which designed the rolling-origin protocol used below).
@@ -18,7 +19,8 @@ which designed the rolling-origin protocol used below).
 - [x] **Phase 3 — Dashboard:** Next.js/TypeScript scroll-story of the
   backtest — leaderboard, forecast-vs-actual chart, per-fold explorer
   (see Dashboard)
-- [ ] **Phase 4 — Ship it:** CI (done early), Docker, live deployment
+- [x] **Phase 4 — Ship it:** CI, Docker image, and a live static build
+  auto-deployed to GitHub Pages on every push
 
 ## Results
 
@@ -101,8 +103,13 @@ docker build -t forecaster-dashboard ./dashboard
 docker run -p 3000:3000 forecaster-dashboard   # http://localhost:3000
 ```
 
-CI builds this image and smoke-tests it on every push. Live public
-deployment is the remaining Phase 4 step.
+CI builds this image and smoke-tests it on every push.
+
+**Live:** every push to `main` also builds a static export
+(`BUILD_TARGET=static`) and deploys it to GitHub Pages at
+[ctrl-kinge.github.io/sales-forecaster](https://ctrl-kinge.github.io/sales-forecaster/).
+Same code, two build targets: standalone Node server for Docker, static
+HTML for Pages.
 
 ## Setup
 
